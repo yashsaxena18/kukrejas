@@ -25,3 +25,13 @@ This package is a frontend UI prototype, not a ready-to-sell system. Account sig
 
 ## V3 catalogue and homepage
 100 unique sample products: 20 sarees, 16 suits, 16 kurtis, 16 lehengas, 16 accessories, 12 Indo-Western styles and 4 dupattas. Original product IDs remain stable for local wishlists and carts. Added eight category posters, occasion pills, shop-the-look strip, fabric edits, finishing touches, full-size image viewer and session-local recently explored products. Collections display 24 pieces initially with a load-more button. Shipping promises, availability and sales/reviews are not fabricated.
+
+## Shopify catalogue and checkout
+
+The Next.js app now uses a server runtime. In Vercel, use the Next.js framework preset and remove any custom `out` output-directory setting.
+
+1. In Shopify, set up the Headless sales channel and publish the intended products to it. Add products to the existing matching collections such as Suits, Sarees and Kurtis.
+2. In the Vercel project's **Settings → Environment Variables**, set `SHOPIFY_STORE_DOMAIN` to `kukreja-fashion-boutique-gc7g4vgu.myshopify.com`. Set `SHOPIFY_STOREFRONT_PRIVATE_TOKEN` to the private Storefront API token from the Headless storefront. Keep it server-only. Grant product listing and checkout/cart access. To return Fabric, enable storefront access on the `custom.fabric` product metafield.
+3. Deploy a preview with those variables and open a collection. Add an available variant, change its quantity in the bag, and confirm that checkout shows the correct items and quantities. A test order is not required for these checks.
+
+Shopify catalogue requests are cached for up to 60 seconds. With no shop domain configured, the app runs in demo mode for local design review. With a configured domain, a catalogue error shows an unavailable state instead of displaying sample stock. Checkout generates a Shopify cart from the current bag, where Shopify validates price and availability.
